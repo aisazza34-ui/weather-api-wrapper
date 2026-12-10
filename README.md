@@ -27,7 +27,7 @@ Penyedia layanan API Wrapper cuaca berbasis Node.js dan Express.js yang terinteg
 
 **Clone Repositori:**
 ```bash
-git clone(https://github.com/aisazza34-ui/weather-api-wrapper.git)
+git clone(https://github.com/NurulAnissa132/weather-api-wrapper.git)
 cd weather-api-wrapper
 ```[cite: 3]
 
