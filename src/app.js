@@ -1,8 +1,13 @@
 const express = require('express');
 const weatherRoutes = require('./routes/weatherRoutes');
+const rateLimiter = require('./middleware/rateLimiter');
+
 const app = express();
 
 app.use(express.json());
+
+// Pasang Rate Limiter secara global sebelum routes
+app.use(rateLimiter);
 
 app.get('/', (req, res) => {
   res.status(200).json({
