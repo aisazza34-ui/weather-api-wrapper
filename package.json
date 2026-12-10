@@ -1,10 +1,13 @@
 {
   "name": "weather-api-wrapper",
   "version": "1.0.0",
-  "description": "",
+  "description": "Weather API Wrapper Service with Redis Caching and Rate Limiting",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "keywords": [],
   "author": "",

@@ -6,6 +6,8 @@ const app = express();
 
 app.use(express.json());
 
+app.set('trust proxy', 1);
+
 // Pasang Rate Limiter secara global sebelum routes
 app.use(rateLimiter);
 
