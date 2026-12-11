@@ -1,14 +1,26 @@
 const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
 const weatherRoutes = require('./routes/weatherRoutes');
 const rateLimiter = require('./middleware/rateLimiter');
 
 const app = express();
 
-app.use(express.json());
-
+// 1. Percayai reverse proxy pertama di cloud PaaS
 app.set('trust proxy', 1);
 
-// Pasang Rate Limiter secara global sebelum routes
+// 2. Pasang HTTP Security Headers
+app.use(helmet());
+
+// 3. Konfigurasi CORS (Izinkan akses publik hanya untuk method GET)
+app.use(cors({
+  origin: '*',
+  methods: ['GET']
+}));
+
+app.use(express.json());
+
+// 4. Pasang Rate Limiter secara global
 app.use(rateLimiter);
 
 app.get('/', (req, res) => {
